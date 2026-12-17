@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="enter-style.css" rel="stylesheet" />
+  </head>
+  <body class="body-page">
+    <div class="container-log">
+      <h2>Регистрация</h2>
+      <form id="registerForm">
+        <input
+          type="text"
+          id="firstname"
+          name="first_name"
+          placeholder="Имя"
+          required
+        />
+        <input
+          type="text"
+          id="lastname"
+          name="last_name"
+          placeholder="Фамилия"
+          required
+        />
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Email"
+          required
+        />
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Пароль"
+          required
+        />
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+      <div class="link-place">
+        <a href="/" rel="stylesheet">На главную</a>
+        <a href="/login">Войти</a>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

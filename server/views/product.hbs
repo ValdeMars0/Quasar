@@ -1,0 +1,57 @@
+<div class="container">
+  {{#if product}}
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 p-md-5">
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-12 col-md-5">
+            <img
+              src="/images/{{product.catalog}}/{{product.image}}"
+              class="img-fluid rounded border w-100 object-fit-cover"
+              style="max-height: 450px"
+              alt="{{product.title}}"
+            />
+          </div>
+          <div class="col-12 col-md-7 d-flex flex-column">
+            <h1 class="h2 fw-bold mb-3">{{product.title}}</h1>
+            <div
+              class="d-flex flex-wrap align-items-center gap-3 mb-4 pb-3 border-bottom"
+            >
+              <span class="fs-2 fw-bold text-primary">{{product.price}} ₽</span>
+              <form
+                action="/{{product.catalog}}/{{product.id}}"
+                method="POST"
+                class="ms-sm-auto"
+              >
+                <input type="hidden" name="productId" value="{{product.id}}" />
+                <button type="submit" class="btn btn-primary btn-lg px-4">
+                  В корзину
+                </button>
+              </form>
+            </div>
+            <h5 class="fw-semibold mb-2">Описание</h5>
+            <p class="text-muted mb-4">
+              {{product.description}}
+            </p>
+            {{#if product.specs}}
+              <h5 class="fw-semibold mb-3">Характеристики</h5>
+              <ul class="list-group list-group-flush border-top border-bottom">
+                {{#each product.specs}}
+                  <li
+                    class="list-group-item d-flex justify-content-between px-0"
+                  >
+                    <span class="text-muted">{{@key}}</span>
+                    <span class="fw-medium text-end">{{this}}</span>
+                  </li>
+                {{/each}}
+              </ul>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+    </div>
+  {{else}}
+    <div class="alert alert-warning text-center py-4">
+      <h4>Товар не найден</h4>
+    </div>
+  {{/if}}
+</div>

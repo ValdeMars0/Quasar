@@ -1,0 +1,96 @@
+<!-- Навигационная панель -->
+<header class="sticky-top bg-white shadow-sm">
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand mb-0 h1" href="/">
+        <img
+          src="/images/index/Logo.png"
+          alt="Лого"
+          width="30"
+          height="24"
+          class="d-inline-block align-text-top"
+        />
+        Quasar
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <!-- Левая группа -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2">
+          <li class="nav-item">
+            <a href="/" class="nav-link text-dark" type="button">Главная</a>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link text-dark dropdown-toggle border-0 bg-transparent"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#catalogMenu"
+              aria-expanded="false"
+              aria-controls="catalogMenu"
+            >
+              Каталог
+            </button>
+          </li>
+        </ul>
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
+          {{#if user}}
+            <li class="nav-item">
+              <a class="btn btn-primary" href="/cart">Корзина</a>
+            </li>
+            <li class="nav-item">
+              <a
+                href="/profile"
+                class="text-decoration-none bg-secondary text-white fw-bold rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 37px; height: 37px; font-size: 17px;"
+                title="{{user.firstName}} {{user.lastName}}"
+              >
+                {{userInitials}}
+              </a>
+            </li>
+          {{else}}
+            <li class="nav-item">
+              <a class="btn btn-outline-primary" href="/login">Войти</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-primary" href="/register">Регистрация</a>
+            </li>
+          {{/if}}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Каталог-->
+  <div class="collapse border-top bg-white" id="catalogMenu">
+    <ul
+      class="nav nav-tabs nav-tabs-bottom d-flex justify-content-evenly text-nowrap pb-1"
+      id="catalogTabs"
+    >
+      <li class="nav-item">
+        <a class="nav-link btn text-dark" href="/phones">Телефоны</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link btn text-dark" href="/tablets">Планшеты</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link btn text-dark" href="/headphones">Наушники</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link btn text-dark" href="/laptops">Ноутбуки</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link btn text-dark" href="/computers">Компьютеры</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link btn text-dark" href="/televisions">Телевизоры</a>
+      </li>
+    </ul>
+  </div>
+</header>
